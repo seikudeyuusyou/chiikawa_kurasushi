@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>公式アカウントクーポン</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <button class="icon-button" aria-label="戻る">‹</button>
+      <div class="header-title">公式アカウントクーポン</div>
+      <button class="icon-button" aria-label="閉じる">×</button>
+    </header>
+
+    <main class="content">
+      <section class="coupon">
+        <div class="account">
+          <div class="account-icon">ち</div>
+          <div>
+            <div class="account-name">ちいかわ</div>
+            <div class="account-sub">公式アカウント</div>
+          </div>
+        </div>
+
+        <div class="coupon-meta">
+          <span>プレゼント</span>
+          <span>100万名様</span>
+        </div>
+
+        <!-- 中心画像：後から実際の画像URLに差し替えてください -->
+        <img
+          id="mainImage"
+          class="main-image"
+          src="https://example.com/your-image.jpg"
+          alt="キャンペーン画像"
+          onerror="this.classList.add('image-placeholder')"
+        >
+
+        <div class="campaign-copy">オリジナル寿司皿<br>プレゼント!</div>
+
+        <button class="challenge-button" id="challengeButton">
+          抽選にチャレンジ！
+        </button>
+
+        <p class="copyright">©nagano / chiikawa committee</p>
+
+        <div class="details">
+          <p>利用条件</p>
+          <ul>
+            <li>本クーポンの引換期間：11/27（金）〜12/6（日）まで</li>
+            <li>店舗の引換時間：11:00〜20:00</li>
+            <li>こちらのクーポンは当店でのみご利用いただけます。</li>
+            <li>クーポンを使用するには、この画面をスタッフに提示してください。</li>
+            <li>クーポンの利用はお一人様につき一回までとなります。</li>
+            <li>使用済みクーポンの再利用はできません。</li>
+            <li>スクリーンショット等での画像保存後のご利用はできません。</li>
+            <li>クーポンの利用条件・注意事項をご確認の上ご利用ください。</li>
+          </ul>
+        </div>
+
+        <div class="secondary-buttons">
+          <button>▣ マイクーポンを見る</button>
+          <button>▣ 周辺のクーポンを探す</button>
+        </div>
+      </section>
+    </main>
+
+    <button class="use-bar" id="useButton">
+      <span class="checkbox">□</span>
+      クーポンを使用する
+    </button>
+  </div>
+
+  <!-- モーダル -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"></div>
+
+  <section class="bottom-sheet" id="bottomSheet" aria-hidden="true">
+    <button class="sheet-close" id="sheetClose" aria-label="閉じる">×</button>
+    <div class="sheet-title">クーポンを使用済みにしますか？</div>
+    <p class="sheet-text">
+      この操作は取り消せません。利用ガイドをご確認の上、使用済みにしてください。
+    </p>
+    <button class="confirm-button" id="confirmButton">使用済みにする</button>
+  </section>
+
+  <div class="toast" id="toast">
+    <div class="toast-check">✓</div>
+    <div>クーポンを使用<br>しました</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

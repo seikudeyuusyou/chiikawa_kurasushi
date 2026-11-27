@@ -1,6 +1,634 @@
-*{box-sizing:border-box} :root{--green:#06c755;--red:#ff334b} html,body{margin:0;width:100%;min-height:100%;background:#fff;color:#222;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"Noto Sans JP",sans-serif}body{overflow-x:hidden;-webkit-text-size-adjust:100%}button,input{font:inherit;-webkit-tap-highlight-color:transparent}.hidden{display:none!important}
-.setup-page{min-height:100svh;display:grid;place-items:center;padding:24px}.setup-card{width:min(100%,420px);padding:30px 22px 34px}.setup-logo{width:54px;height:54px;margin:0 auto 18px;display:grid;place-items:center;border-radius:50%;background:var(--green);color:#fff;font-size:24px;font-weight:900}.setup-card h1{margin:0;text-align:center;font-size:22px}.setup-description{margin:10px 0 28px;color:#888;text-align:center;font-size:12px;line-height:1.6}.field-label{display:block;margin:0 0 7px;font-size:12px;font-weight:700}.text-input{width:100%;height:48px;margin-bottom:18px;padding:0 13px;border:1px solid #ddd;border-radius:5px;outline:none;background:#fff;font-size:15px}.text-input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(6,199,85,.12)}.green-button{width:100%;height:48px;margin-top:5px;border:0;border-radius:999px;background:var(--green);color:#fff;font-size:15px;font-weight:800}.error-message{min-height:18px;margin:10px 0 0;color:#f34;font-size:11px;text-align:center}
-.app{width:min(100%,512px);min-height:100svh;margin:0 auto;padding-bottom:calc(70px + env(safe-area-inset-bottom));background:#fff;position:relative}.header{height:48px;position:sticky;top:0;z-index:5;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;background:#fff;border-bottom:1px solid #eee}.header-icon{width:48px;height:48px;border:0;background:transparent;color:#555;font-size:30px}.close-button{font-size:25px}.header-title{text-align:center;font-size:13px;font-weight:700}.content{padding:0 8px 24px}.account{display:flex;align-items:center;gap:8px;height:58px;padding:5px 7px}.account-icon{width:32px;height:32px;min-width:32px;border-radius:50%;object-fit:cover;display:block;background:#e8f6df}.account-text{min-width:0}.account-name{display:flex;gap:3px;align-items:baseline;font-size:11px;font-weight:700}.account-prefix{white-space:nowrap}#shopNameDisplay{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.account-sub{margin-top:2px;color:#999;font-size:9px}.coupon-meta{min-height:29px;padding:0 8px 3px;display:flex;gap:6px;align-items:center}.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;background:#9bd52d;color:#fff;font-size:9px;font-weight:800}.recipient-count{color:#aaa;font-size:9px;font-weight:500}
-.campaign-area{position:relative;width:100%;overflow:hidden}.main-image{display:block;width:100%;height:auto;min-height:260px;object-fit:cover;background:#fff3a8}.main-image[src=""]{background:linear-gradient(135deg,#fff4a7 0 43%,#fff 43% 50%,#fff4a7 50% 100%)}.campaign-overlay{position:absolute;left:0;right:0;bottom:34px;padding:0 18px;text-align:center;pointer-events:none}.campaign-title{color:#ff806e;font-size:clamp(22px,6.3vw,34px);line-height:1.05;font-weight:900;letter-spacing:-.03em;text-shadow:0 1px #fff,1px 0 #fff,-1px 0 #fff,0 -1px #fff}.campaign-expiry{margin-top:8px;color:#333;font-size:clamp(10px,2.8vw,14px);font-weight:700;text-shadow:0 1px #fff}.copyright{position:absolute;right:9px;bottom:7px;margin:0;color:#444;font-size:6px;text-shadow:0 1px #fff}.challenge-button{display:block;width:calc(100% - 28px);margin:8px auto 9px;border:0;border-radius:999px;background:var(--green);color:#fff;font-size:clamp(19px,5vw,27px);font-weight:900;padding:14px 12px 15px}.details{padding:0 10px;font-size:8.5px;line-height:1.55;color:#333}.details-heading{margin:0 0 3px;font-weight:700}.details ul{margin:0;padding-left:14px}.details li{margin-bottom:1px}.secondary-buttons{display:grid;gap:7px;margin:22px 8px 0}.secondary-button{height:35px;border:1px solid #eee;border-radius:3px;background:#fff;color:#555;font-size:10px;display:flex;align-items:center;justify-content:center;gap:6px}.check-icon{width:14px;height:14px;display:inline-grid;place-items:center;border:1.5px solid #9c9c9c;border-radius:50%;color:#9c9c9c;font-size:9px;font-weight:900}.hidden-after-use{display:none}.hidden-after-use.show-after-use{display:flex}
-.use-bar{position:fixed;z-index:10;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,512px);min-height:70px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border:0;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:800}.use-icon{width:20px;height:20px;border:2px solid #fff;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:900}.use-bar.used{background:#aaa}.use-bar:active{filter:brightness(.94)}
-.modal-backdrop{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.64);opacity:0;visibility:hidden;transition:opacity .28s ease}.modal-backdrop.open{opacity:1;visibility:visible}.bottom-sheet{position:fixed;z-index:21;left:50%;bottom:0;width:min(100%,512px);min-height:205px;padding:20px 14px calc(22px + env(safe-area-inset-bottom));background:#fff;border-radius:10px 10px 0 0;transform:translate(-50%,100%);transition:transform .34s cubic-bezier(.2,.8,.2,1);box-shadow:0 -2px 15px rgba(0,0,0,.08)}.bottom-sheet.open{transform:translate(-50%,0)}.sheet-close{position:absolute;top:5px;right:8px;width:30px;height:30px;border:0;background:transparent;color:#777;font-size:20px}.sheet-title{text-align:center;margin-top:15px;font-size:15px;font-weight:800}.sheet-text{margin:9px 0 18px;text-align:center;color:#aaa;font-size:9px;line-height:1.5}.confirm-button{width:100%;height:42px;border:0;border-radius:3px;background:var(--red);color:#fff;font-size:10px;font-weight:800}.toast{position:fixed;z-index:30;left:50%;top:50%;width:112px;min-height:96px;transform:translate(-50%,-50%) scale(.96);display:grid;place-items:center;align-content:center;gap:5px;border-radius:4px;background:rgba(0,0,0,.76);color:#fff;font-size:10px;text-align:center;opacity:0;visibility:hidden;transition:opacity .16s ease,transform .16s ease}.toast.show{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}.toast-check{font-size:28px}@media(min-width:513px){body{background:#f2f2f2}.app{box-shadow:0 0 30px rgba(0,0,0,.08)}}
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --green: #06c755;
+  --tag-green: #06c755;
+  --red: #ff334b;
+  --text: #222;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--text);
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Helvetica Neue",
+    Arial,
+    "Noto Sans JP",
+    sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+
+/* ==========================================
+   店舗入力
+========================================== */
+
+.setup-page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.setup-card {
+  width: min(100%, 420px);
+  padding: 28px 22px 34px;
+}
+
+.setup-logo {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.setup-card h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 22px;
+}
+
+.setup-description {
+  margin: 10px 0 28px;
+  color: #888;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.field-label {
+  display: block;
+  margin: 0 0 7px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.text-input {
+  width: 100%;
+  height: 48px;
+  margin-bottom: 18px;
+  padding: 0 13px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  outline: none;
+  background: #fff;
+  color: #222;
+  font-size: 15px;
+}
+
+.text-input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(6, 199, 85, .12);
+}
+
+.green-button {
+  width: 100%;
+  height: 48px;
+  margin-top: 5px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.error-message {
+  min-height: 18px;
+  margin: 10px 0 0;
+  color: #ff334b;
+  font-size: 11px;
+  text-align: center;
+}
+
+
+/* ==========================================
+   クーポン
+========================================== */
+
+.coupon-page {
+  width: 100%;
+}
+
+.app {
+  width: min(100%, 512px);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding-bottom: calc(70px + env(safe-area-inset-bottom));
+  background: #fff;
+}
+
+.header {
+  height: 48px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+.header-icon {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: transparent;
+  color: #222;
+}
+
+.back-button {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.close-button {
+  font-size: 25px;
+  line-height: 1;
+}
+
+.header-title {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.content {
+  padding: 0 20px 24px;
+}
+
+
+/* ==========================================
+   アカウント
+========================================== */
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 58px;
+}
+
+.account-icon {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: #f2f2f2;
+}
+
+.account-text {
+  min-width: 0;
+}
+
+.account-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.official-mark {
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.official-mark svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+#accountNamePrefix {
+  white-space: nowrap;
+}
+
+#shopNameDisplay {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-sub {
+  margin-top: 2px;
+  color: #999;
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+
+/* ==========================================
+   タグ
+========================================== */
+
+.coupon-meta {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 3px;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.tag-green {
+  background: #06c755;
+}
+
+/*
+ * 動画の「1回のみ使用可能」は
+ * プレゼントより薄い赤橙系の背景＋濃い文字。
+ */
+.recipient-count {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 3px;
+  background: #fff0e9;
+  color: #ef8d73;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+
+/* ==========================================
+   タイトル・有効期限
+   ※画像には組み込まない
+========================================== */
+
+.coupon-heading {
+  padding: 8px 0 16px;
+}
+
+.coupon-heading h1 {
+  margin: 0;
+  color: #111;
+  font-size: clamp(20px, 5.2vw, 27px);
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+.coupon-heading p {
+  margin: 15px 0 0;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 15px;
+}
+
+.expiry-label {
+  color: #888;
+  font-size: 12px;
+}
+
+#couponExpiry {
+  color: #222;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+
+/* ==========================================
+   中心画像
+   「抽選にチャレンジ！」も画像に含める
+========================================== */
+
+.campaign-image-area {
+  width: 100%;
+  overflow: hidden;
+}
+
+.main-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #fff3a8;
+}
+
+.main-image:not([src]),
+.main-image[src=""] {
+  background:
+    linear-gradient(
+      135deg,
+      #fff4a7 0 43%,
+      #fff 43% 50%,
+      #fff4a7 50% 100%
+    );
+}
+
+
+/* ==========================================
+   利用ガイド
+========================================== */
+
+.guide {
+  padding: 20px 0 0;
+}
+
+.guide h2 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.guide ul {
+  margin: 0;
+  padding-left: 15px;
+  color: #333;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.guide li {
+  margin: 0 0 1px;
+}
+
+.guide .muted {
+  color: #999;
+}
+
+
+/* ==========================================
+   下部ボタン
+========================================== */
+
+.secondary-buttons {
+  display: grid;
+  gap: 10px;
+  margin-top: 62px;
+}
+
+.secondary-button {
+  width: 100%;
+  height: 55px;
+  border: 1px solid #e6e6e6;
+  border-radius: 6px;
+  background: #fff;
+  color: #222;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.secondary-icon {
+  width: 20px;
+  height: 20px;
+  color: #06c755;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.secondary-icon svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+
+/* ==========================================
+   下部固定ボタン
+========================================== */
+
+.use-bar {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(100%, 512px);
+  min-height: 70px;
+  padding:
+    10px 16px
+    calc(10px + env(safe-area-inset-bottom));
+  border: 0;
+  background: #06c755;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.use-icon {
+  width: 21px;
+  height: 21px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.use-icon svg {
+  width: 21px;
+  height: 21px;
+  display: block;
+}
+
+.use-bar.used {
+  background: #aaa;
+}
+
+.use-bar.used .use-icon {
+  display: none;
+}
+
+
+/* ==========================================
+   確認モーダル
+========================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(0, 0, 0, .72);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity .28s ease,
+    visibility 0s linear .28s;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .28s ease;
+}
+
+.bottom-sheet {
+  position: fixed;
+  z-index: 21;
+  left: 50%;
+  bottom: 0;
+  width: min(100%, 512px);
+  min-height: 319px;
+  padding:
+    25px 20px
+    calc(20px + env(safe-area-inset-bottom));
+  background: #fff;
+  border-radius: 11px 11px 0 0;
+  transform: translate(-50%, 100%);
+  transition:
+    transform .34s cubic-bezier(.2, .8, .2, 1);
+}
+
+.bottom-sheet.open {
+  transform: translate(-50%, 0);
+}
+
+.sheet-close {
+  position: absolute;
+  top: 15px;
+  right: 17px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  color: #222;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.bottom-sheet h2 {
+  margin: 66px 0 22px;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.bottom-sheet p {
+  margin: 0 auto 28px;
+  max-width: 460px;
+  color: #999;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.confirm-button {
+  width: 100%;
+  height: 62px;
+  border: 0;
+  border-radius: 6px;
+  background: #ff334b;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+
+/* ==========================================
+   使用完了トースト
+========================================== */
+
+.toast {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  top: 50%;
+  width: 112px;
+  min-height: 96px;
+  transform:
+    translate(-50%, -50%)
+    scale(.96);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 5px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .76);
+  color: #fff;
+  font-size: 10px;
+  line-height: 1.25;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity .16s ease,
+    transform .16s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform:
+    translate(-50%, -50%)
+    scale(1);
+}
+
+.toast-check {
+  font-size: 28px;
+  line-height: 1;
+}
+
+
+/* PC確認用 */
+@media (min-width: 513px) {
+  body {
+    background: #f2f2f2;
+  }
+
+  .app {
+    box-shadow: 0 0 30px rgba(0, 0, 0, .08);
+  }
+}

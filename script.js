@@ -37,7 +37,7 @@ const ACCOUNT_ICON_URL =
  * はHTML側で表示するものではありません。
  */
 const MAIN_IMAGE_URL =
-  "./img/campaign-image.jpg";
+  "./img/campaign-image.png";
 
 
 /*

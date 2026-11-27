@@ -1,95 +1,86 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>公式アカウントクーポン</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff">
+<title>クーポン</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app">
-    <header class="header">
-      <button class="icon-button" aria-label="戻る">‹</button>
-      <div class="header-title">公式アカウントクーポン</div>
-      <button class="icon-button" aria-label="閉じる">×</button>
-    </header>
+<div id="setupPage" class="page setup-page">
+  <div class="setup-card">
+    <div class="setup-logo">C</div>
+    <h1>店舗情報を入力</h1>
+    <p class="setup-description">店舗名と店舗IDを入力して「次へ」を押してください。</p>
+    <label class="field-label" for="shopName">店舗名</label>
+    <input id="shopName" class="text-input" type="text" placeholder="例：○○店">
+    <label class="field-label" for="shopId">店舗ID</label>
+    <input id="shopId" class="text-input" type="text" placeholder="例：shop001">
+    <button id="nextButton" class="green-button">次へ</button>
+    <p id="setupError" class="error-message"></p>
+  </div>
+</div>
 
-    <main class="content">
-      <section class="coupon">
-        <div class="account">
-          <div class="account-icon">ち</div>
-          <div>
-            <div class="account-name">ちいかわ</div>
-            <div class="account-sub">公式アカウント</div>
-          </div>
-        </div>
+<div id="couponPage" class="page coupon-page hidden">
+<div class="app">
+<header class="header">
+  <button class="header-icon" id="backButton" aria-label="戻る">‹</button>
+  <div class="header-title">クーポン</div>
+  <button class="header-icon close-button" id="closeButton" aria-label="閉じる">×</button>
+</header>
+<main class="content">
+<section class="coupon">
+  <div class="account">
+    <img id="accountIcon" class="account-icon" alt="">
+    <div class="account-text">
+      <div class="account-name"><span class="account-prefix">公式アカウント</span><span id="shopNameDisplay"></span></div>
+      <div class="account-sub"><span class="account-sub-prefix">クーポン-</span><span id="shopIdDisplay"></span></div>
+    </div>
+  </div>
+  <div class="coupon-meta"><span class="tag">プレゼント</span><span class="recipient-count">100万名様</span></div>
 
-        <div class="coupon-meta">
-          <span>プレゼント</span>
-          <span>100万名様</span>
-        </div>
-
-        <!-- 中心画像：後から実際の画像URLに差し替えてください -->
-        <img
-          id="mainImage"
-          class="main-image"
-          src="https://example.com/your-image.jpg"
-          alt="キャンペーン画像"
-          onerror="this.classList.add('image-placeholder')"
-        >
-
-        <div class="campaign-copy">オリジナル寿司皿<br>プレゼント!</div>
-
-        <button class="challenge-button" id="challengeButton">
-          抽選にチャレンジ！
-        </button>
-
-        <p class="copyright">©nagano / chiikawa committee</p>
-
-        <div class="details">
-          <p>利用条件</p>
-          <ul>
-            <li>本クーポンの引換期間：11/27（金）〜12/6（日）まで</li>
-            <li>店舗の引換時間：11:00〜20:00</li>
-            <li>こちらのクーポンは当店でのみご利用いただけます。</li>
-            <li>クーポンを使用するには、この画面をスタッフに提示してください。</li>
-            <li>クーポンの利用はお一人様につき一回までとなります。</li>
-            <li>使用済みクーポンの再利用はできません。</li>
-            <li>スクリーンショット等での画像保存後のご利用はできません。</li>
-            <li>クーポンの利用条件・注意事項をご確認の上ご利用ください。</li>
-          </ul>
-        </div>
-
-        <div class="secondary-buttons">
-          <button>▣ マイクーポンを見る</button>
-          <button>▣ 周辺のクーポンを探す</button>
-        </div>
-      </section>
-    </main>
-
-    <button class="use-bar" id="useButton">
-      <span class="checkbox">□</span>
-      クーポンを使用する
-    </button>
+  <div class="campaign-area">
+    <img id="mainImage" class="main-image" src="" alt="キャンペーン画像">
+    <div class="campaign-overlay">
+      <div class="campaign-title">オリジナル寿司皿1枚プレゼントクーポン</div>
+      <div class="campaign-expiry">有効期限 2026/12/06 23:59まで</div>
+    </div>
+    <div class="copyright">©nagano / chiikawa committee</div>
   </div>
 
-  <!-- モーダル -->
-  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"></div>
-
-  <section class="bottom-sheet" id="bottomSheet" aria-hidden="true">
-    <button class="sheet-close" id="sheetClose" aria-label="閉じる">×</button>
-    <div class="sheet-title">クーポンを使用済みにしますか？</div>
-    <p class="sheet-text">
-      この操作は取り消せません。利用ガイドをご確認の上、使用済みにしてください。
-    </p>
-    <button class="confirm-button" id="confirmButton">使用済みにする</button>
-  </section>
-
-  <div class="toast" id="toast">
-    <div class="toast-check">✓</div>
-    <div>クーポンを使用<br>しました</div>
+  <button class="challenge-button">抽選にチャレンジ！</button>
+  <div class="details">
+    <p class="details-heading">利用条件</p>
+    <ul>
+      <li>本クーポンの引換期間：11/27〜12/6まで</li>
+      <li>店舗の引換時間：11:00〜20:00</li>
+      <li>こちらのクーポンは当店でのみご利用いただけます。</li>
+      <li>クーポンを使用するには、この画面をスタッフに提示してください。</li>
+      <li>クーポンの利用はお一人様につき一回までとなります。</li>
+      <li>使用済みクーポンの再利用はできません。</li>
+      <li>スクリーンショット等での画像保存後のご利用はできません。</li>
+      <li>クーポンの利用条件・注意事項をご確認の上ご利用ください。</li>
+    </ul>
   </div>
+  <div class="secondary-buttons">
+    <button class="secondary-button"><span class="check-icon">✓</span>マイクーポンを見る</button>
+    <button id="nearbyCouponButton" class="secondary-button hidden-after-use"><span class="check-icon">✓</span>周辺のクーポンを探す</button>
+  </div>
+</section>
+</main>
+<button class="use-bar" id="useButton"><span class="use-icon">✓</span><span id="useButtonText">クーポンを使用する</span></button>
+</div></div>
 
-  <script src="script.js"></script>
+<div class="modal-backdrop" id="modalBackdrop"></div>
+<section class="bottom-sheet" id="bottomSheet">
+  <button class="sheet-close" id="sheetClose">×</button>
+  <div class="sheet-title">クーポンを使用済みにしますか？</div>
+  <p class="sheet-text">この操作は取り消せません。利用ガイドをご確認の上、使用済みにしてください。</p>
+  <button class="confirm-button" id="confirmButton">使用済みにする</button>
+</section>
+<div class="toast" id="toast"><div class="toast-check">✓</div><div>クーポンを使用<br>しました</div></div>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

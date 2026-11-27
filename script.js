@@ -3,15 +3,14 @@
  * 設定
  * =========================================================
  */
-
-/*
+ 
+ /*
  * LINE Developersで発行したLIFF IDを入れてください。
  *
  * 例：
  * const LIFF_ID = "1234567890-AbCdEfGh";
  */
 const LIFF_ID = "";
-
 
 /*
  * アカウントアイコン
@@ -20,7 +19,7 @@ const LIFF_ID = "";
  * CSS側で円形に切り抜きます。
  */
 const ACCOUNT_ICON_URL =
-  "https://example.com/account-icon.jpg";
+  "./img/account-icon.png";
 
 
 /*
@@ -38,7 +37,7 @@ const ACCOUNT_ICON_URL =
  * はHTML側で表示するものではありません。
  */
 const MAIN_IMAGE_URL =
-  "https://example.com/campaign-image.jpg";
+  "./img/campaign-image.jpg";
 
 
 /*
@@ -47,7 +46,7 @@ const MAIN_IMAGE_URL =
  * 最終表示：
  *   [ACCOUNT_NAME_PREFIX] [shop-name]
  */
-const ACCOUNT_NAME_PREFIX = "公式アカウント";
+const ACCOUNT_NAME_PREFIX = "くら寿司";
 
 
 /*
@@ -56,7 +55,7 @@ const ACCOUNT_NAME_PREFIX = "公式アカウント";
  * 最終表示：
  *   [ACCOUNT_SUB_PREFIX][shop-id]
  */
-const ACCOUNT_SUB_PREFIX = "クーポン-";
+const ACCOUNT_SUB_PREFIX = "@kura-";
 
 
 /*

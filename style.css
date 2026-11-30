@@ -402,6 +402,39 @@ button {
   color: #999;
 }
 
+/*
+ * 使用済み状態
+ *
+ * 動画の使用済み画面に合わせて、
+ * タグ・タイトル・有効期限・利用ガイドを
+ * グレー系にします。
+ */
+.coupon-meta.used-state .tag-green {
+  background: #f3f3f3;
+  color: #b7b7b7;
+}
+
+.coupon-meta.used-state .recipient-count {
+  background: #f3f3f3;
+  color: #b7b7b7;
+}
+
+.coupon-heading.used-state h1 {
+  color: #b3b3b3;
+}
+
+.coupon-heading.used-state .expiry-label,
+.coupon-heading.used-state #couponExpiry {
+  color: #b3b3b3;
+}
+
+.guide.used-state h2,
+.guide.used-state ul,
+.guide.used-state li,
+.guide.used-state .muted {
+  color: #b3b3b3;
+}
+
 
 /* ==========================================
    下部ボタン

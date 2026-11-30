@@ -3,14 +3,15 @@
  * 設定
  * =========================================================
  */
- 
- /*
+
+/*
  * LINE Developersで発行したLIFF IDを入れてください。
  *
  * 例：
  * const LIFF_ID = "1234567890-AbCdEfGh";
  */
 const LIFF_ID = "";
+
 
 /*
  * アカウントアイコン
@@ -115,6 +116,15 @@ const couponTitle =
 
 const couponExpiry =
   document.getElementById("couponExpiry");
+
+const couponMeta =
+  document.getElementById("couponMeta");
+
+const couponHeading =
+  document.getElementById("couponHeading");
+
+const couponGuide =
+  document.getElementById("couponGuide");
 
 const backButton =
   document.getElementById("backButton");
@@ -410,6 +420,18 @@ function markAsUsed() {
   used = true;
 
   closeSheet();
+
+  /*
+   * 動画では使用済み状態になると、
+   * キャンペーン画像を非表示にし、
+   * タグ・タイトル・有効期限・利用ガイドを
+   * グレー系の表示に変更します。
+   */
+  mainImage.style.display = "none";
+
+  couponMeta.classList.add("used-state");
+  couponHeading.classList.add("used-state");
+  couponGuide.classList.add("used-state");
 
 
   /*

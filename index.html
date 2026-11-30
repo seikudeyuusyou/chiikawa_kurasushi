@@ -99,7 +99,7 @@
 
 
         <!-- タグ -->
-        <section class="coupon-meta">
+        <section id="couponMeta" class="coupon-meta">
           <span class="tag tag-green">プレゼント</span>
           <span class="recipient-count">1回のみ使用可能</span>
         </section>
@@ -107,7 +107,7 @@
 
         <!-- タイトル・有効期限
              ※ここは画像に組み込まない -->
-        <section class="coupon-heading">
+        <section id="couponHeading" class="coupon-heading">
           <h1 id="couponTitle">ちいかわ 寿司皿1枚プレゼントクーポン</h1>
           <p>
             <span class="expiry-label">有効期限</span>
@@ -115,6 +115,17 @@
           </p>
         </section>
 
+
+        <!--
+          ここからcopyrightまでが「中心画像」の範囲。
+          MAIN_IMAGE_URLには、
+          ・キャンペーン画像
+          ・「抽選にチャレンジ！」部分
+          ・copyright
+          を含めた1枚の画像を指定してください。
+
+          つまり「抽選にチャレンジ！」はHTMLでは描画しません。
+        -->
         <section class="campaign-image-area">
           <img
             id="mainImage"
@@ -125,7 +136,7 @@
 
 
         <!-- 利用ガイド -->
-        <section class="guide">
+        <section id="couponGuide" class="guide">
           <h2>利用ガイド</h2>
 
           <ul>
